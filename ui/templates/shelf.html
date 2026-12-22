@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Products on the shelf</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/reports/products">{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}{{checkbox .D.F "latest" "Only the last visit of each store"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Checked</th><th class="num">On the shelf</th><th class="num">Out of stock</th><th class="num">No place</th><th class="num">Facings</th><th class="num">Lowest price</th><th class="num">Average</th><th class="num">Highest</th><th class="num">Wrong prices</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Product.Label}}</td><td class="num">{{.Checked}}</td><td class="num">{{pct .Rate}}</td><td class="num">{{.Out}}</td><td class="num">{{.Missing}}</td><td class="num">{{num .Facings}}</td>{{if .Priced}}<td class="num">{{.Low}}</td><td class="num">{{.Average}}</td><td class="num">{{.High}}</td>{{else}}<td></td><td></td><td></td>{{end}}<td class="num">{{.Wrong}}</td></tr>{{else}}<tr><td colspan="10" class="empty">No finished visits in this period.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">On the shelf = visits that saw the product ÷ visits with it on the list × 100. Facings and prices are averages of the visits that saw it.</p>
+{{pager .D.Pager}}
+{{end}}

@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>Import stores</h1><form method="post" action="/stores/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,.txt,text/csv"></div>
+{{textarea .D.F "text" "or paste the lines"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/stores">Cancel</a></div></form>
+<p class="hint">First line: <code>code,name,address,format,latitude,longitude</code>. Address and position may be left out. The format is a name from the page <a href="/formats">Store formats</a>. A known code is updated. One wrong line stops the whole file.</p></section>
+{{end}}

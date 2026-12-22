@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Photos to look at</h1>
+<p>These photos look like one of an earlier visit. It can be an old photo, or the same shelf taken from the same place.</p>
+{{range .D.Rows}}<section class="card"><h2>{{.Visit.Store.Name}}, {{.By}} {{if .Exact}}{{badge "bad" "The same file"}}{{else}}{{badge "warn" "Looks the same"}}{{end}}</h2>
+<div class="pair"><figure><a href="/photos/{{.ID}}"><img src="/photos/{{.ID}}" alt="New photo"></a><figcaption><a href="/visits/{{.VisitID}}">{{.Visit.Number}}</a>, {{datetime .CreatedAt}}</figcaption></figure><figure><a href="/photos/{{.Earlier.ID}}"><img src="/photos/{{.Earlier.ID}}" alt="Earlier photo"></a><figcaption><a href="/visits/{{.Earlier.VisitID}}">{{.EarlierRow.Number}}</a> {{.EarlierRow.Store.Name}}, {{datetime .Earlier.CreatedAt}}</figcaption></figure></div>
+{{if can $ "supervisor"}}<div class="actions"><form method="post" action="/photos/{{.ID}}/accept">{{csrf $}}<button type="submit">The photo is fine</button></form><a class="button ghost" href="/visits/{{.VisitID}}">Open the visit to declare it void</a></div>{{end}}</section>
+{{else}}<p class="empty">No photos wait for a decision.</p>{{end}}
+{{pager .D.Pager}}
+{{end}}

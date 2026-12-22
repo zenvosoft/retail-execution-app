@@ -1,0 +1,17 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Dashboard</h1><div class="actions">{{if $d.Mine.ID}}<a class="button" href="/visits/{{$d.Mine.ID}}">Go on with {{$d.Mine.Store.Name}}</a>{{else if can $ "operator"}}<a class="button" href="/stores">Choose a store to visit</a>{{end}}</div></div>
+{{if $d.Empty}}<section class="card"><h2>Start here</h2><ol><li>Check the <a href="/settings">settings</a>.</li><li>Add <a href="/categories">categories</a> with your agreed shelf share, then <a href="/products">products</a> with their price range.</li><li>Add <a href="/formats">store formats</a> and put products on their lists.</li><li>Add or import <a href="/stores">stores</a>.</li></ol></section>{{end}}
+<div class="stats">
+  {{if $d.Month.Visits}}<div class="stat{{if lt $d.Month.Total $d.Rules.Target}} bad{{else}} good{{end}}"><strong>{{pct $d.Month.Total}}</strong><span>average score of 30 days{{if $d.Before.Visits}}, before {{pct $d.Before.Total}}{{end}}</span></div>{{end}}
+  <div class="stat"><strong>{{$d.Month.Visits}}</strong><span>visits in 30 days, {{$d.Month.Good}} on target, {{$d.Month.Stores}} of {{$d.Stores}} stores</span></div>
+  <div class="stat{{if $d.Late}} bad{{end}}"><strong>{{$d.Live}}</strong><span>problems not solved, {{$d.Late}} overdue, {{$d.Fixed}} to confirm</span></div>
+  <div class="stat{{if $d.DueCount}} warn{{end}}"><strong>{{$d.DueCount}}</strong><span>stores without a visit for {{$d.Rules.EveryDays}} days</span></div>
+  <div class="stat{{if $d.Suspects}} warn{{end}}"><strong>{{$d.Suspects}}</strong><span><a href="/photos">photos to look at</a></span></div>
+  <div class="stat{{if $d.Away}} warn{{end}}"><strong>{{$d.Away}}</strong><span><a href="/visits?state=away">visits not at the store</a>, 30 days</span></div>
+</div>
+{{if $d.Month.Visits}}{{template "scores" $d.Month}}{{end}}
+{{if $d.Going}}<h2>In a store now</h2>{{template "visittable" $d.Going}}{{end}}
+{{if $d.Gaps}}<section class="card"><h2>Missing most often</h2><p class="hint">Last visit of each store in the last 30 days.</p><div class="table-wrap plain"><table><thead><tr><th>Product</th><th class="num">On the shelf</th><th class="num">Out of stock</th><th class="num">No place</th></tr></thead><tbody>{{range $d.Gaps}}<tr><td>{{.Product.Label}}</td><td class="num">{{.Have}} of {{.Checked}}, {{pct .Rate}}</td><td class="num">{{.Out}}</td><td class="num">{{.Missing}}</td></tr>{{end}}</tbody></table></div></section>{{end}}
+<h2>Problems, the most urgent first</h2>{{template "issuetable" $d.Issues}}
+{{if $d.Due}}<h2>Stores to visit</h2><div class="table-wrap"><table><thead><tr><th>Store</th><th>Address</th><th>Format</th><th>Last visit</th></tr></thead><tbody>{{range $d.Due}}<tr><td><a href="/stores/{{.ID}}">{{.Label}}</a></td><td>{{.Address}}</td><td>{{.Format.Name}}</td><td>{{if .Last.ID}}{{.Days}} days ago{{else}}never{{end}}</td></tr>{{end}}</tbody></table></div>{{if gt $d.DueCount (len $d.Due)}}<p><a href="/stores?due=on">All {{$d.DueCount}} stores</a></p>{{end}}{{end}}
+{{end}}

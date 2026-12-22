@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Problems</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/issues">{{input .D.F "q" "Problem or store" "search"}}{{choose .D.F "state" "State" (index .D.Lists "states")}}{{choose .D.F "kind" "Kind" (index .D.Lists "kinds")}}{{choose .D.F "owner" "Person" (index .D.Lists "people")}}<button type="submit">Show</button><a class="button ghost" href="/issues">Clear</a></form>
+{{template "issuetable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

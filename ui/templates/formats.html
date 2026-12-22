@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>Store formats</h1><p>A format is a type of store. It has the list of products that its stores must have.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th class="num">Products</th><th class="num">Active stores</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/formats/{{.ID}}">{{.Name}}</a></td><td class="num">{{len .Items}}</td><td class="num">{{.Stores}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No formats yet.</td></tr>{{end}}</tbody></table></div>
+{{if can $ "supervisor"}}<section class="card"><h2>Add format</h2><form class="inline" method="post" action="/formats">{{csrf $}}{{formerror .D.F}}{{input .D.F "name" "Name, like Supermarket" "text" "required" "maxlength=60"}}<button type="submit">Add</button></form></section>{{end}}
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>{{if index .D.Lists "formats"}}<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "address" "Address" "text" "maxlength=200"}}{{choose .D.F "format_id" "Format" (index .D.Lists "formats") "required"}}{{input .D.F "lat" "Latitude, like 48.13743" "number" "step=any" "min=-90" "max=90"}}{{input .D.F "lon" "Longitude, like 11.57549" "number" "step=any" "min=-180" "max=180"}}</div>
+{{checkbox .D.F "active" "Active"}}<p class="hint">Without a position the distance is not checked. After a visit you can take over the position of the phone.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>{{else}}<p>Add a <a href="/formats">store format</a> first.</p>{{end}}</section>
+{{end}}

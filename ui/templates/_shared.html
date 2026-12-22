@@ -1,0 +1,34 @@
+{{define "history"}}
+<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>
+{{end}}
+
+{{define "part"}}{{if .Used}}{{pct .Value}}{{else}}–{{end}}{{end}}
+
+{{define "score"}}{{if eq .Status "done"}}{{if .Good}}{{badge "good" (pct .Score.Total)}}{{else}}{{badge "bad" (pct .Score.Total)}}{{end}}{{end}}{{end}}
+
+{{define "visittable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Visit</th><th>Store</th><th>Auditor</th><th>Started</th><th class="num">Minutes</th><th class="num">Photos</th><th>State</th><th>Score</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/visits/{{.ID}}">{{.Number}}</a></td><td><a href="/stores/{{.StoreID}}">{{.Store.Name}}</a></td><td>{{.Auditor}}</td><td>{{datetime .CreatedAt}}</td><td class="num">{{if eq .Status "open"}}{{else}}{{num .Minutes}}{{end}}</td><td class="num">{{.Photos}}</td><td>{{badge .StatusKind .StatusText}}{{if and .Away (ne .Status "void")}} {{badge "warn" "Not at the store"}}{{end}}{{if and .Suspect (ne .Status "void")}} {{badge "warn" "Photo used before?"}}{{end}}</td><td>{{template "score" .}}</td></tr>
+{{else}}<tr><td colspan="8" class="empty">No visits found.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "issuetable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Number</th><th>Problem</th><th>Store</th><th>Person</th><th>Solve until</th><th class="num">Seen</th><th>State</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/issues/{{.ID}}">{{.Number}}</a></td><td>{{.Text}}</td><td><a href="/stores/{{.StoreID}}">{{.Store.Name}}</a></td><td>{{.Owner}}</td><td>{{date .Due}}</td><td class="num">{{.Seen}}×</td><td>{{badge .StatusKind .StatusText}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No problems found.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "scores"}}
+<div class="stats">
+  <div class="stat"><strong>{{template "part" .Shelf}}</strong><span>must-have products on the shelf</span></div>
+  <div class="stat"><strong>{{template "part" .Price}}</strong><span>prices in the agreed range</span></div>
+  <div class="stat"><strong>{{template "part" .Space}}</strong><span>of the agreed shelf space</span></div>
+  <div class="stat"><strong>{{template "part" .Display}}</strong><span>of the promised displays</span></div>
+</div>
+{{end}}
+
+{{define "photos"}}<div class="photos">{{range .}}<figure><a href="/photos/{{.ID}}"><img src="/photos/{{.ID}}" alt="{{.Kind}}{{if .Note}}: {{.Note}}{{end}}" loading="lazy"></a><figcaption>{{.Kind}}, {{datetime .CreatedAt}}{{if .Note}}<br>{{.Note}}{{end}}{{if .Suspect}}<br>{{badge "warn" "Looks like an earlier photo"}}{{end}}</figcaption></figure>{{end}}</div>{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Visits</h1><a class="button ghost" href="{{.D.Export}}">Export all answers of the period</a></div>
+<form class="filters" method="get" action="/visits">{{input .D.F "q" "Visit, store or auditor" "search"}}{{choose .D.F "state" "State" (index .D.Lists "states")}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+{{template "visittable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

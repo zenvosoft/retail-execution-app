@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>{{if index .D.Lists "categories"}}<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{choose .D.F "category_id" "Category" (index .D.Lists "categories") "required"}}{{input .D.F "price_min" "Lowest shelf price" "number" "min=0" "step=0.01"}}{{input .D.F "price_max" "Highest shelf price" "number" "min=0" "step=0.01"}}</div>
+{{checkbox .D.F "active" "Active"}}<p class="hint">Leave both prices empty if the price is not judged. In many countries a supplier may recommend a shelf price but not force it. Ask your lawyer what you may agree.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>{{else}}<p>Add a <a href="/categories">category</a> first.</p>{{end}}</section>
+{{end}}
